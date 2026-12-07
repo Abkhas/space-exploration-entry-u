@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+THE PERSEPHONE BLOOM — a space exploration game.
+Captain Amara Diallo flies the light-trawler SV NECTAR along the bloom
+front of the dark world PERSEPHONE, gathering bloom-light to deliver to
+ORPHEUS STATION — a station in permanent shadow that goes dark without it
+— before the bloom ends. The bloom flowers once in 400 years and lasts 5
+sols; the front sweeps down PERSEPHONE's face, and only the front has
+pollen: behind it the fields are SPENT, ahead of it UNBLOOMED.
+FEATURES: piloted ship (WASD thrust + drift) on an orbital map of the
+blooming world; a priced 10-leg delivery route where LIGHT is both the
+fuel and the cargo; a scan that finds the moth-road slipstream and
+re-prices every leg; bloom-moths to follow (never escort) along the
+front; BURN THE BLOOM — a gamble that flies for 0 LIGHT by burning the
+bloom itself; an underbloom canopy view for heart-pollen at a hull cost;
+a discovery log, a resource ledger, and a win state at ORPHEUS.
+CONTROLS: WASD thrust · 1-7 select leg · ENTER fly · SPACE scan ·
+B burn the bloom · U underbloom · R restart · 8/9/0 detour legs.
+No network: every file this page loads lives under game/.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Persephone Bloom</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05070a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="The Persephone Bloom: ride the bloom front of Persephone and deliver its light to Orpheus Station"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
