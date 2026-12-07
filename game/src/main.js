@@ -31,6 +31,10 @@ if (shot >= 1 && shot <= 4) {
 function play() {
   const st = { ...START, mode: 'map', at: 'CALYX', x: 430, y: 190, vx: 0, vy: 0, sel: 0,
     log: ['SOL 18 — FALLOW is spent. The bloom crossed it at dawn.', 'PERSEPHONE flowers once in 400 years. ORPHEUS waits in the dark.'] };
+  // test hook: the live playtest reads the reconciled state through this
+  // (mode, light, sol, hull, pollen, fields, bloom, log). It changes no
+  // gameplay — the same object the frame renderer already reads.
+  window.__bloomState = st;
   const keys = {};
   addEventListener('keydown', (e) => {
     keys[e.key.toLowerCase()] = true;
